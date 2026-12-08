@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <h2>StudentHub</h2>
+            <p class="menu-title">MAIN MENU</p>
+            <a class="active" href="/">Dashboard</a>
+            <a href="#students">Students</a>
+            <a href="#add-student">Add Student</a>
+        </aside>
+
+        <main class="main-content">
+
+            <header>
+                <div>
+                    <h1>Student Dashboard</h1>
+
+                    <p>Manage your student records</p>
+                </div>
+                <span class="admin">Admin Panel</span>
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            </header>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p id="totalStudents">{{ total_students }}</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Courses</h3>
+                    <p id="totalCourses">{{ total_courses }}</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>New Students</h3>
+                    <p id="newStudents">{{ new_students }}</p>
+                </div>
+
+            </div>
+
+            <section class="stats">
+                <!-- <div class="stat-card">
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div> -->
+                <div class="stat-card">
+                    <p>System Status</p>
+                    <h2 class="online">Online</h2>
+                </div>
+            </section>
+
+            <section class="form-section" id="add-student">
+                <h2>Add New Student</h2>
+                <div id="messageBox" class="message-box" hidden></div>
+
+                <div class="import-section">
+                    <h3>Import Students from CSV</h3>
+
+                    <form id="csvImportForm">
+                        <input type="file" id="csvFile" accept=".csv" required>
+
+                        <button type="submit">
+                            Import Students
+                        </button>
+                    </form>
+                </div>
+
+                <form id="studentForm">
+
+                    <div class="form-grid">
+                        <input type="text" id="name" placeholder="Student Name" required minlength="3">
+
+                        <input type="email" id="email" placeholder="Email Address" required>
+
+                        <input type="number" id="age" placeholder="Age" min="1" required min="1" max="100">
+
+                        <input type="text" id="course" placeholder="Course Name" required>
+                    </div>
+
+                    <button type="submit">Add Student</button>
+                    <button type="button" id="cancelEdit" hidden>
+                        Cancel Edit
+                    </button>
+
+                </form>
+            </section>
+
+            <section class="table-section" id="students">
+
+                <h2>All Students</h2>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search by name, email or course...">
+                </div>
+                <div class="filter-container">
+                    <select id="courseFilter">
+                        <option value="">All Courses</option>
+                        <option value="Python">Python</option>
+                        <option value="Django">Django</option>
+                        <option value="Java">Java</option>
+                        <option value="Web Development">Web Development</option>
+                    </select>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Age</th>
+                                <th>Course</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTable">
+                            <tr>
+                                <td colspan="6">Loading students...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <button id="prevPage" type="button">
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">Page 1</span>
+
+                    <button id="nextPage" type="button">
+                        Next
+                    </button>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+    <div id="studentModal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <button type="button" id="closeModal" class="close-btn">
+                &times;
+            </button>
+
+            <h2>Student Details</h2>
+
+            <div id="studentDetails"></div>
+
+        </div>
+
+    </div>
+    <script src="{% static 'js/app.js' %}"></script>
+
+</body>
+
+</html>
